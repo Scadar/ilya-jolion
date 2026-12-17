@@ -352,6 +352,7 @@ function initEngine() {
   const editorialSection = document.getElementById('act-standard');
   const finaleSection = document.getElementById('act-book');
 
+  const siteHeader = document.getElementById('site-header');
   const headerTelemetry = document.getElementById('header-telemetry');
   const railProgress = document.getElementById('rail-progress');
   const railDots = document.querySelectorAll('.rail-dot');
@@ -359,14 +360,23 @@ function initEngine() {
   let vw = window.innerWidth;
   let vh = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let lastFrameDrawn = -1;
+  let lastScaleDrawn = -1;
+  let lastFxDrawn = -1;
 
   // Sync canvas size & exact 16:9 cover geometry for interiorStage
-  function layout() {
-    vw = window.innerWidth;
-    vh = window.innerHeight;
+  function layout(force = false) {
+    const newW = window.innerWidth;
+    const newH = window.innerHeight;
+    // Ignore minor vertical-only address bar toggles on mobile Chrome/Safari to avoid scroll jitter
+    if (!force && newW === vw && Math.abs(newH - vh) < 130) return;
+
+    vw = newW;
+    vh = newH;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(vw * dpr);
     canvas.height = Math.round(vh * dpr);
+    lastFrameDrawn = -1; // force redraw after resize
 
     // Exact 16:9 cover calculation + 5% safety bleed for mouse parallax
     const imgAspect = 16 / 9;
@@ -379,13 +389,20 @@ function initEngine() {
       stageH = vh * 1.05;
       stageW = stageH * imgAspect;
     }
+
+    // On portrait mobile screens, center around 55.5% X so mirror, Haval touchscreen & rotary dial stay dead-center
+    const focusX = vw < vh ? 0.555 : 0.5;
+    const rawLeft = vw * 0.5 - stageW * focusX;
+    const clampedLeft = Math.min(0, Math.max(vw - stageW, rawLeft));
+
     interiorStage.style.width = `${stageW}px`;
     interiorStage.style.height = `${stageH}px`;
-    interiorStage.style.left = `${(vw - stageW) / 2}px`;
+    interiorStage.style.left = `${clampedLeft}px`;
     interiorStage.style.top = `${(vh - stageH) / 2}px`;
+    interiorStage.style.setProperty('--stage-w', `${stageW}px`);
   }
-  layout();
-  window.addEventListener('resize', layout);
+  layout(true);
+  window.addEventListener('resize', () => layout(false));
 
   // Smooth spring pointer (-1..1) + optional mobile gyroscope
   let targetMX = 0, targetMY = 0;
@@ -435,9 +452,6 @@ function initEngine() {
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
   let smoothScroll = window.scrollY;
-  let lastFrameDrawn = -1;
-  let lastScaleDrawn = -1;
-  let lastFxDrawn = -1;
 
   // Draw cover-fitted frame zoomed around normalized focal point (fx, fy) with zero black edges
   function drawFrame(img, scale, fx, fy) {
@@ -476,11 +490,12 @@ function initEngine() {
     const p = clamp((smoothScroll - seq.offsetTop) / seqTravel, 0, 1);
 
     // -----------------------------------------------------------------------
-    // PHASE 1 (0.00 -> 0.50): Ilya opens white Haval Jolion rear door
-    // PHASE 2 (0.46 -> 0.78): Camera zooms smoothly INTO open doorway (54.5%, 52%)
-    // PHASE 3 (0.67 -> 0.85): Seamless cross-zoom into back seat interior POV
+    // PHASE 1 (0.035 -> 0.50): Ilya opens white Haval Jolion rear door
+    // (0.00 -> 0.035 holds crisp Frame 1 with eyes wide open against accidental touch nudges)
+    // PHASE 2 (0.45 -> 0.78): Camera zooms smoothly INTO open doorway (54.5%, 52%)
+    // PHASE 3 (0.66 -> 0.83): Seamless cross-zoom into back seat interior POV
     // -----------------------------------------------------------------------
-    const doorT = clamp(p / 0.50, 0, 1);
+    const doorT = clamp((p - 0.035) / 0.465, 0, 1);
     const frameIdx = Math.min(FRAME_COUNT - 1, Math.round(doorT * (FRAME_COUNT - 1)));
 
     const zoomT = easeInOutCubic(clamp((p - 0.45) / 0.33, 0, 1));
@@ -542,7 +557,11 @@ function initEngine() {
       kineticBot.style.transform = `translate3d(${-360 + edOffset * 0.24}px, 0, 0)`;
     }
 
-    // Active chapter indicator + top telemetry
+    // Active chapter indicator + top telemetry + crisp header contrast over light Pearl White section
+    const headerY = smoothScroll + 36;
+    const onLightSection = headerY >= editorialSection.offsetTop && headerY < finaleSection.offsetTop;
+    siteHeader.classList.toggle('on-light', onLightSection);
+
     let activeChapter = 0;
     if (smoothScroll >= finaleSection.offsetTop - vh * 0.45) {
       activeChapter = 3;
