@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <title>№ 01 — ИЛЬЯ ВЯЧЕСЛАВОВИЧ / Белый Haval Jolion • Воронеж</title>
+  <meta name="description" content="Частный водитель Илья Вячеславович в Воронеже. Белоснежный Haval Jolion. Подача без агрегаторов, тишина и комфорт бизнес-класса." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle architectural film grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Loader (fades as soon as key frames are ready) -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-code">№ 01 / WHITE HAVAL JOLION</div>
+      <div class="preloader-bar"><span id="preloader-fill"></span></div>
+      <div class="preloader-status" id="preloader-status">ПОДАЁМ ЭКИПАЖ · 0%</div>
+    </div>
+  </div>
+
+  <!-- Fixed Minimalist Top HUD -->
+  <header class="site-header" id="site-header">
+    <a href="#act-door" class="brand">
+      <span class="brand-dot"></span>
+      <span>№ 01 / ИЛЬЯ ВЯЧЕСЛАВОВИЧ — ВОРОНЕЖ</span>
+    </a>
+    <div class="header-right">
+      <span class="header-telemetry" id="header-telemetry">01 / ПОДАЧА</span>
+      <a href="#act-book" class="header-cta">ВЫЗВАТЬ ↗</a>
+    </div>
+  </header>
+
+  <!-- Fixed Right Vertical Chapter Rail -->
+  <nav class="chapter-rail" aria-label="Навигация по этапам">
+    <button class="rail-dot active" data-chapter="0" title="01 Подача"></button>
+    <button class="rail-dot" data-chapter="1" title="02 В салоне"></button>
+    <button class="rail-dot" data-chapter="2" title="03 Стандарт и КПП"></button>
+    <button class="rail-dot" data-chapter="3" title="04 Прямая линия"></button>
+    <div class="rail-track"><div class="rail-progress" id="rail-progress"></div></div>
+  </nav>
+
+  <!-- =======================================================================
+       ACT I + ACT II CONTINUOUS PINNED SCROLL EXPERIENCE
+       0%–52%: Ilya opens the white Haval Jolion rear door (80 WebP frames)
+       52%–72%: Camera zooms smoothly INTO the open doorway (focal 54.5%, 52%)
+       72%–100%: Seamless dissolve into the back seat interior POV + live HUD
+       ======================================================================= -->
+  <section class="cinema-sequence" id="act-door">
+    <div class="cinema-sticky" id="cinema-sticky">
+
+      <!-- Layer A: Door-opening 80-frame scroll-scrubbed canvas -->
+      <canvas id="door-canvas" aria-label="Илья открывает дверь белого Haval Jolion"></canvas>
+      <div class="door-vignette" id="door-vignette"></div>
+
+      <!-- Editorial Hero Overlay (visible at scroll 0% -> fades as door opens) -->
+      <div class="hero-overlay" id="hero-overlay">
+        <div class="hero-left" id="hero-left">
+          <div class="eyebrow">ВОРОНЕЖ · ЧАСТНЫЙ ЭКИПАЖ · БЕЗ АГРЕГАТОРОВ</div>
+          <h1 class="hero-title">Белый<br /><em>Haval Jolion.</em></h1>
+          <p class="hero-sub">Личный водитель Илья Вячеславович. Подача точно ко времени по Воронежу, идеальная тишина и маршрут без суеты.</p>
+        </div>
+
+        <div class="hero-right" id="hero-right">
+          <div class="spec-line">
+            <span class="spec-k">ЭКИПАЖ</span>
+            <span class="spec-v">Илья Вячеславович</span>
+          </div>
+          <div class="spec-line">
+            <span class="spec-k">ГОРОД</span>
+            <span class="spec-v">Воронеж · 24/7</span>
+          </div>
+          <div class="spec-line">
+            <span class="spec-k">АВТОМОБИЛЬ</span>
+            <span class="spec-v">Pearl White Jolion</span>
+          </div>
+        </div>
+
+        <div class="scroll-hint" id="scroll-hint">
+          <span class="scroll-line"></span>
+          <span>КРУТИТЕ ВНИЗ — ИЛЬЯ ОТКРОЕТ ДВЕРЬ</span>
+        </div>
+      </div>
+
+      <!-- Mid-Scroll Minimal Caption (while door swings open) -->
+      <div class="door-caption" id="door-caption">
+        <span class="door-caption-idx">01 / ПОДАЧА</span>
+        <span class="door-caption-text" id="door-caption-text">Проходите в салон</span>
+      </div>
+
+      <!-- Layer B: Interior Back-Seat POV (cross-zooms in seamlessly from doorway) -->
+      <div class="interior-layer" id="interior-layer">
+        <div class="interior-stage" id="interior-stage">
+          <img src="assets/interior.webp" alt="Салон белого Haval Jolion — вид с заднего сиденья" class="interior-img" id="interior-img" />
+          <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+          <!-- LIVE OEM-STYLE UI OVERLAY MAPPED ONTO THE REAL HAVAL TOUCHSCREEN -->
+          <div class="haval-screen" id="haval-screen" aria-live="polite">
+            <div class="hs-bar">
+              <span id="hs-time">22:15</span>
+              <span class="hs-badge">HAVAL OS</span>
+              <span>21.5°C</span>
+            </div>
+            <div class="hs-body">
+              <div class="hs-mode-letter" id="hs-letter">D</div>
+              <div class="hs-info">
+                <div class="hs-mode-name" id="hs-name">ЭКСПРЕСС</div>
+                <div class="hs-track" id="hs-track">Ночной маршрут · 04 мин</div>
+              </div>
+            </div>
+            <div class="hs-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE HOTSPOT ON THE REAL CHROME ROTARY GEAR SELECTOR -->
+          <button class="hotspot hotspot-dial" id="hotspot-dial" type="button" title="Переключить режим на шайбе Haval Jolion">
+            <span class="hs-ring"></span>
+            <span class="hs-core" id="hotspot-gear-letter">D</span>
+            <span class="hs-tooltip">Шайба КПП · Нажми</span>
+          </button>
+
+          <!-- SECRET EASTER EGG HOTSPOT ON ILYA'S EYES IN THE REARVIEW MIRROR -->
+          <button class="hotspot hotspot-mirror" id="hotspot-mirror" type="button" title="Посмотреть в зеркало заднего вида">
+            <span class="mirror-glint"></span>
+            <span class="hs-tooltip hs-tooltip-mirror">Зеркало · Закулисье</span>
+          </button>
+        </div>
+
+        <!-- Subtle Bottom Cabin Dock (syncs with rotary selector) -->
+        <div class="cabin-dock" id="cabin-dock">
+          <div class="cabin-dock-left">
+            <span class="cabin-idx">02 / ВЫ В САЛОНЕ</span>
+            <h2 class="cabin-title" id="cabin-title">Тишина, 21.5°C и ваш маршрут.</h2>
+          </div>
+          <div class="cabin-modes" id="cabin-modes">
+            <button class="cm-btn" data-gear="P">P</button>
+            <button class="cm-btn" data-gear="R">R</button>
+            <button class="cm-btn" data-gear="N">N</button>
+            <button class="cm-btn active" data-gear="D">D</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ACT III: PEARL WHITE ARCHITECTURAL EDITORIAL & HAVAL ROTARY SELECTOR
+       ======================================================================= -->
+  <section class="editorial-section" id="act-standard">
+    <!-- Opposing Scroll-Driven Kinetic Marquees -->
+    <div class="kinetic-wrap" aria-hidden="true">
+      <div class="kinetic-row">
+        <div class="kinetic-track kinetic-sans" id="kinetic-top">
+          БЕЛЫЙ HAVAL JOLION <span>—</span> ВОРОНЕЖ <span>—</span> ПОДАЧА БЕЗ АГРЕГАТОРОВ <span>—</span> БЕЛЫЙ HAVAL JOLION <span>—</span> ВОРОНЕЖ <span>—</span>
+        </div>
+      </div>
+      <div class="kinetic-row kinetic-row-sub">
+        <div class="kinetic-track kinetic-serif" id="kinetic-bot">
+          Илья Вячеславович · Персональный трансфер · Тишина в салоне · @mrzamber · Илья Вячеславович · Персональный трансфер ·
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial-container">
+      <!-- Interactive Full-Size Brushed Chrome Haval Jolion Rotary Shifter -->
+      <div class="shifter-block">
+        <div class="shifter-head">
+          <div class="eyebrow-dark">03 / ФИРМЕННАЯ ШАЙБА HAVAL JOLION</div>
+          <h2 class="editorial-h2">Выберите режим <em>поездки</em></h2>
+        </div>
+
+        <div class="shifter-grid">
+          <div class="dial-console" id="dial-console">
+            <div class="dial-ticks" aria-hidden="true"></div>
+            <button class="gear-pos g-p" data-gear="P" type="button">P</button>
+            <button class="gear-pos g-r" data-gear="R" type="button">R</button>
+            <button class="gear-pos g-n" data-gear="N" type="button">N</button>
+            <button class="gear-pos g-d active" data-gear="D" type="button">D</button>
+
+            <div class="dial-knob" id="dial-knob">
+              <div class="dial-knob-face">
+                <span class="dial-needle"></span>
+                <span class="dial-letter" id="dial-letter">D</span>
+                <span class="dial-brand">JOLION</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="shifter-copy">
+            <div class="shifter-code" id="shifter-code">РЕЖИМ D · ДРАЙВ / ЭКСПРЕСС</div>
+            <h3 class="shifter-title" id="shifter-title">Успеем на любой рейс.</h3>
+            <p class="shifter-desc" id="shifter-desc">
+              Знаю каждый объезд, каждый светофор и все тихие дворы. Доставим в аэропорт, на вокзал или важную встречу раньше, чем обещает навигатор.
+            </p>
+            <div class="shifter-pills" id="shifter-pills">
+              <button class="sp-btn" data-gear="P" type="button">P — Ожидание</button>
+              <button class="sp-btn" data-gear="R" type="button">R — Забрать ночью</button>
+              <button class="sp-btn" data-gear="N" type="button">N — Тишина</button>
+              <button class="sp-btn active" data-gear="D" type="button">D — Экспресс</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Swiss Hairline Telemetry Grid -->
+      <div class="specs-grid">
+        <article class="spec-card">
+          <div class="sc-idx">01</div>
+          <div class="sc-big">21.5°C</div>
+          <div class="sc-title">Климат и тишина</div>
+          <p class="sc-text">Всегда чистый салон, ровный климат-контроль, бутилированная вода и никакой навязчивой болтовни.</p>
+        </article>
+        <article class="spec-card">
+          <div class="sc-idx">02</div>
+          <div class="sc-big">100%</div>
+          <div class="sc-title">Заряд и Bluetooth</div>
+          <p class="sc-text">Кабели Type-C и Lightning под рукой. Хотите свою музыку — подключайтесь к аудиосистеме в одно касание.</p>
+        </article>
+        <article class="spec-card">
+          <div class="sc-idx">03</div>
+          <div class="sc-big">04 мин</div>
+          <div class="sc-title">Подача к подъезду</div>
+          <p class="sc-text">Без лотереи агрегаторов и отмен заказов. Вы точно знаете, кто приедет и на какой машине.</p>
+        </article>
+        <article class="spec-card">
+          <div class="sc-idx">04</div>
+          <div class="sc-big">24/7</div>
+          <div class="sc-title">Город и аэропорт</div>
+          <p class="sc-text">Встречи с табличкой, деловые поездки по городу, ночные возвращения домой и предзаказ ко времени.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ACT IV: WET ASPHALT FINALE + MAGNETIC CTA + VCARD
+       ======================================================================= -->
+  <section class="finale-section" id="act-book">
+    <div class="taillight-horizon" aria-hidden="true"></div>
+    <div class="finale-inner">
+      <div class="eyebrow">04 / ПРЯМАЯ ЛИНИЯ</div>
+      <h2 class="finale-title">Один клик — и белый Jolion<br /><em>уже у вашего входа.</em></h2>
+
+      <div class="magnetic-zone" id="magnetic-zone">
+        <a href="#" class="magnetic-btn" id="cta-telegram" target="_blank" rel="noopener">
+          <span class="mb-kicker">TELEGRAM</span>
+          <span class="mb-main">ПОДАТЬ<br />ЭКИПАЖ ↗</span>
+        </a>
+      </div>
+
+      <div class="contact-strip">
+        <a href="#" class="contact-link" id="cta-tg-direct" target="_blank" rel="noopener">
+          <span class="cl-label">НАПИСАТЬ В TELEGRAM</span>
+          <span class="cl-val" id="val-tg">@mrzamber</span>
+        </a>
+        <button class="contact-link" id="cta-vcard" type="button">
+          <span class="cl-label">В ЗАПИСНУЮ КНИЖКУ</span>
+          <span class="cl-val">Скачать контакт (.vcf) ↓</span>
+        </button>
+        <div class="contact-link contact-static">
+          <span class="cl-label">ЛОКАЦИЯ И АВТО</span>
+          <span class="cl-val" id="val-plate">Воронеж · White Haval Jolion</span>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>№ 01 / ИЛЬЯ ВЯЧЕСЛАВОВИЧ</span>
+        <span id="footer-city">ВОРОНЕЖ · PRIVATE CHAUFFEUR</span>
+        <button class="footer-secret" id="footer-secret" type="button">ЗАКУЛИСЬЕ</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- SECRET BACKSTAGE MODAL (Triggered from Ilya's eyes in the rearview mirror or subtle footer link) -->
+  <div class="backstage-modal" id="backstage-modal" aria-hidden="true">
+    <div class="backstage-backdrop" id="backstage-backdrop"></div>
+    <div class="backstage-card" role="dialog" aria-modal="true" aria-labelledby="bs-title">
+      <button class="bs-close" id="bs-close" type="button" aria-label="Закрыть">✕</button>
+      <div class="bs-frame">
+        <img src="assets/backstage.webp" alt="Илья после смены" />
+        <div class="bs-stamp">LEICA M11 · 03:10 AM</div>
+      </div>
+      <div class="bs-meta">
+        <div class="bs-eyebrow">СЕКРЕТНЫЙ КАДР ИЗ ЗЕРКАЛА ЗАДНЕГО ВИДА</div>
+        <h3 class="bs-title" id="bs-title">После щедрых чаевых</h3>
+        <p class="bs-text">Когда пассажир оценил поездку на 5 звёзд и не хлопнул дверью белого Haval Jolion.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
